@@ -73,6 +73,19 @@ export async function touch(guestId: string) {
   `;
 }
 
+/** Warmth sent to the circle: whether this guest sent it, and up to three others who sent it after `since`, newest first. */
+export async function warmthFor(circleId: string, guestId: string, since: string | null) {
+  const sql = database();
+  const [mine] = await sql`SELECT 1 FROM guest_events WHERE guest_id = ${guestId} AND kind = 'warmth' LIMIT 1`;
+  const rows = await sql`
+    SELECT g.first_name, max(e.at) AS at FROM guest_events e JOIN guests g ON g.id = e.guest_id
+    WHERE g.circle_id = ${circleId} AND g.id <> ${guestId} AND g.cancelled_at IS NULL AND e.kind = 'warmth'
+      AND e.at > coalesce(${since}::timestamptz, '-infinity'::timestamptz)
+    GROUP BY g.id, g.first_name ORDER BY max(e.at) DESC LIMIT 3
+  `;
+  return { sent: Boolean(mine), from: rows.map(row => String(row.first_name)) };
+}
+
 /** Everyone else still coming, for the ring. Only called once the reveal has passed. */
 export async function othersInCircle(circleId: string, guestId: string) {
   const sql = database();

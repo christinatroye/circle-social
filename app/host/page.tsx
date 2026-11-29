@@ -48,6 +48,7 @@ const EVENTS: Record<string, string> = {
   wall_opened: "opened the wall",
   wall_post: "posted on the wall",
   expect_opened: "read What to expect",
+  warmth: "sent warmth to the circle",
 };
 
 function summary(circle: HostCircle) {

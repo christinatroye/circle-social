@@ -100,6 +100,9 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
   const doorsAt = new Date(Date.parse(c.startsAt) - 5 * 60 * 1000).toISOString(), doors = londonParts(doorsAt);
   // The glimpse of the next Circle is Beauty, which is Perfect itself, so only Alien's guests are shown it.
   const GLIMPSE = c.slug === "alien";
+  // Trust keeps the reveal calm: no wall, and no introduction requests, before or after the Circle.
+  const CALM = c.slug === "trust";
+  const touchLine = CALM ? "Touch any seat to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
   // After Perfect, the next Circle is Trust with Jimmy Wales: guests can ask for a place.
   const TRUST_NEXT = c.slug === "perfect";
   // The speaker reads why guests are coming right after the welcome, before their bio.
@@ -373,6 +376,39 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
 
   const titleCentre = (sub: string, time = "") => `<p class="c-title">${esc(c.title)}</p><p class="c-sub">${esc(sub)}${time ? `<br>${esc(time)}` : ""}</p>`;
 
+  /* ---------- Warmth: from the reveal, one tap sends a light round the whole circle, like warmth in the room ---------- */
+  const warmth = data.warmth ? { ...data.warmth } : null;
+  /** "Tim", "Tim and Diana", or "Tim, Diana and others". Never a number. */
+  const warmthNames = (names: string[]) => names.length === 1 ? names[0] : names.length === 2 ? `${names[0]} and ${names[1]}` : `${names[0]}, ${names[1]} and others`;
+  function warmthButton() {
+    if (!warmth || warmth.sent) return "";
+    return '<div class="actions stack warmth"><p class="eyebrow">Before you go</p><button class="go beacon" type="button" id="warmth">Send warmth to the circle</button></div>';
+  }
+  /** The light travels once round the ring, warming each seat as it passes, then everything settles. */
+  function ripple() {
+    if (reduce) return;
+    ring.classList.remove("warming"); void ring.offsetWidth; ring.classList.add("warming");
+    // Each seat warms the moment the light's leading edge reaches it. The light moves on the one motion curve,
+    // cubic-bezier(.2,.8,.2,1), from -50deg to 320deg over 2.6s (see warmPass in arrival.css), so find when it gets there.
+    const curve = (t: number) => { const u = 1 - t; return [3 * u * u * t * .2 + 3 * u * t * t * .2 + t ** 3, 3 * u * u * t * .8 + 3 * u * t * t + t ** 3]; };
+    const when = (progress: number) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (curve(mid)[1] < progress) lo = mid; else hi = mid; } return curve(lo)[0]; };
+    seats.forEach(({ el }, k) => {
+      const at = 2600 * when((k * 360 / N + 50) / 370);
+      later(() => el.classList.add("warm"), at);
+      later(() => el.classList.remove("warm"), at + 900);
+    });
+    later(() => ring.classList.remove("warming"), 3000);
+  }
+  function bindWarmth(el: HTMLElement) {
+    const button = el.querySelector<HTMLButtonElement>("#warmth");
+    button?.addEventListener("click", () => void attempt(button, () => actions.sendWarmth(), () => {
+      warmth!.sent = true;
+      ripple();
+      const box = button.parentElement!;
+      box.outerHTML = '<p class="small say">Sent. Everyone will see it when they next open their link.</p>';
+    }));
+  }
+
   /* ---------- Scenes ---------- */
   const S = {
     door() {
@@ -549,19 +585,25 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       setCentre(`<p class="c-title">${esc(c.title)}</p>`);
       // On the day, Enter Circle is the one glowing button; the wall steps back.
       const roomToday = !!c.roomUrl && londonParts(new Date().toISOString()).date === start.date;
+      // Warmth others sent since this guest was last here: their names, and the light passing round the ring once.
+      const from = warmth?.from ?? [];
+      if (from.length) later(ripple, 900);
       show([
+        from.length ? `<p class="eyebrow warmth-from">${esc(warmthNames(from))} sent warmth to everyone here.</p>` : "",
         '<p class="voice" id="arrived">Others joining in this Circle</p>',
-        '<div class="person" id="person"><p class="small">Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.</p></div>',
+        `<div class="person" id="person"><p class="small">${touchLine}</p></div>`,
         roomToday
           ? `<div class="room-link"><p class="eyebrow ceremony">Tonight&#39;s room:</p><p class="small countdown" id="countdown"></p><div class="actions"><button class="go beacon portal" type="button" id="enter-now">Enter Circle</button></div><p class="small">The doors open at ${esc(doors.time)} UK time${esc(localTime(doorsAt, doors.weekday))}.</p></div>`
           : `<div class="room-link"><p class="eyebrow ceremony">The link to the room will appear here on ${esc(start.weekday)}.</p></div>`,
         me.speaker ? "" : '<div class="actions"><button class="quiet" type="button" id="expect">What to expect</button><button class="quiet" type="button" id="cant">I can no longer come</button></div>',
-        `<div class="actions"><button class="${roomToday ? "go" : "go beacon"}" type="button" id="wall-open">The wall</button></div>`,
+        CALM ? "" : `<div class="actions"><button class="${roomToday ? "go" : "go beacon"}" type="button" id="wall-open">The wall</button></div>`,
+        warmthButton(),
       ].filter(Boolean), el => {
         el.querySelector("#wall-open")?.addEventListener("click", S.wall);
         el.querySelector("#expect")?.addEventListener("click", S.expect);
         el.querySelector("#cant")?.addEventListener("click", S.confirmCancel);
         el.querySelector("#enter-now")?.addEventListener("click", S.enterRoom);
+        bindWarmth(el);
         const tick = () => {
           const out = root.querySelector("#countdown");
           if (!out) return;
@@ -626,7 +668,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
           : `<p class="small">We open the doors at ${esc(doors.time)}.</p>`,
         '<div class="person" id="person"><p class="small">Touch any seat to read their bio.</p></div>',
         me.speaker ? "" : '<div class="actions"><button class="quiet" type="button" id="expect">What to expect</button></div>',
-        `<div class="actions"><button class="${c.roomUrl ? "go" : "go beacon"}" type="button" id="wall-open">The wall</button></div>`,
+        CALM ? "" : `<div class="actions"><button class="${c.roomUrl ? "go" : "go beacon"}" type="button" id="wall-open">The wall</button></div>`,
       ].filter(Boolean), el => {
         el.querySelector("#wall-open")?.addEventListener("click", S.wall);
         el.querySelector("#expect")?.addEventListener("click", S.expect);
@@ -700,7 +742,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       setCentre(`<p class="c-title">${esc(c.title)}</p>`);
       show([
         '<p class="voice" id="arrived">Who was there</p>',
-        '<div class="person" id="person"><p class="small">Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.</p></div>',
+        `<div class="person" id="person"><p class="small">${touchLine}</p></div>`,
         `<div class="actions"><button class="go beacon" type="button" id="on">${GLIMPSE ? "See what&#39;s next in Circle" : "Continue"}</button></div>`,
       ], el => el.querySelector("#on")!.addEventListener("click", () => S.afterNext()));
     },
@@ -837,7 +879,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       const bio = you ? (me.shared ? me.introduction : "The others will see just your name.") : person!.shared ? person!.introduction : "";
       box.innerHTML = (bio ? `<p class="bio say">${esc(bio)}</p>` : "") +
         (you ? (ring.dataset.mode === "reveal" ? '<button class="quiet say" style="animation-delay:.15s" type="button" id="mine">Change my bio</button>' : "")
-          : person!.host || (person!.speaker && ring.dataset.mode !== "reveal") ? "" : '<div class="actions say" style="animation-delay:.15s"><button class="go" type="button" id="ask">Request an introduction</button></div>');
+          : CALM || person!.host || (person!.speaker && ring.dataset.mode !== "reveal") ? "" : '<div class="actions say" style="animation-delay:.15s"><button class="go" type="button" id="ask">Request an introduction</button></div>');
       box.querySelector("#mine")?.addEventListener("click", () => S.line(false));
       box.querySelector("#ask")?.addEventListener("click", () => {
         box.innerHTML = `<div class="write plain say"><label class="small" for="why" style="display:block">What would you like to talk to ${esc(person!.first)} about?</label><textarea id="why" rows="1" maxlength="600"></textarea></div>` +

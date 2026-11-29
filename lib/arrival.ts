@@ -38,6 +38,8 @@ export type ArrivalData = {
   praise?: string[];
   /** For the speaker before the Circle: why guests asked for a seat, hand-picked by Christina, without names. */
   reasons?: string[];
+  /** Trust, from the reveal: whether this guest has sent warmth to the circle, and the first names of others who sent it since their last visit, newest first. */
+  warmth?: { sent: boolean; from: string[] };
 };
 
 /** Steps on the after-Circle page, logged once per guest so the host can see how far each person went. */
@@ -60,4 +62,5 @@ export type ArrivalActions = {
   shareOnWall: (text: string) => Promise<{ ok: boolean; id?: string }>;
   heartWallPost: (postId: string, on: boolean) => Promise<{ ok: boolean }>;
   logReveal: (step: string) => Promise<{ ok: boolean }>;
+  sendWarmth: () => Promise<{ ok: boolean }>;
 };

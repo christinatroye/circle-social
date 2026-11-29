@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { phaseFor, type ArrivalData, type Phase } from "@/lib/arrival";
 import { isHostAuthenticated } from "@/lib/host-auth.server";
-import { deviceKey, deviceState, guestForToken, othersInCircle, seatCount, takeWaitlistSeat, touch, wallFor, CIRCLE_CAPACITY } from "@/lib/guests.server";
+import { deviceKey, deviceState, guestForToken, othersInCircle, seatCount, takeWaitlistSeat, touch, wallFor, warmthFor, CIRCLE_CAPACITY } from "@/lib/guests.server";
 import Arrival from "./Arrival";
 import "./arrival.css";
 
@@ -42,6 +42,8 @@ const REASONS: Record<string, string[]> = {
 };
 
 const PHASES: Phase[] = ["before", "reveal", "day", "after"];
+/** Circles where guests can send warmth to the circle after the reveal. */
+const WARMTH = new Set(["trust"]);
 
 export default async function GuestPage({ params, searchParams }: PageProps<"/[token]">) {
   const { token } = await params;
@@ -59,6 +61,8 @@ export default async function GuestPage({ params, searchParams }: PageProps<"/[t
     const room = device === "mine" ? await takeWaitlistSeat(guest.id, circle.id) : await seatCount(circle.id) < CIRCLE_CAPACITY;
     if (!room) notFound();
   }
+  // When this guest was last here, before this visit counts, so warmth sent since then can greet them.
+  const seenBefore = guest.last_seen_at;
   if (device === "mine") await touch(guest.id);
 
   const phase = PHASES.find(p => p === asked) ?? phaseFor(circle.starts_at, circle.reveal_at);
@@ -90,6 +94,8 @@ export default async function GuestPage({ params, searchParams }: PageProps<"/[t
     wall: trusted && (phase === "reveal" || phase === "day") ? await wallFor(circle.id, guest.id) : [],
     praise: trusted && phase === "after" && guest.role === "speaker" ? PRAISE[circle.slug] ?? [] : [],
     reasons: trusted && phase !== "after" && guest.role === "speaker" ? REASONS[circle.slug] ?? [] : [],
+    // Trust only, from the reveal: whether this guest sent warmth, and who sent it since their last visit.
+    warmth: trusted && phase === "reveal" && WARMTH.has(circle.slug) ? await warmthFor(circle.id, guest.id, seenBefore) : undefined,
   };
   return <Arrival data={data} />;
 }

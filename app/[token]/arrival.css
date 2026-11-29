@@ -343,3 +343,17 @@ body.in-sea .ring { opacity: .25; transition: opacity 2s var(--curve); }
 .reasons { display: grid; gap: 12px; width: min(100%, 560px); padding: 4px 2px 8px; }
 .reasons .praise-line { font-size: 16px; }
 .praise-line { font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.5; color: var(--fg); }
+
+/* Warmth sent to the circle (Trust): a muted gold light travels once round the ring, warming each seat as it passes. */
+.warmth { margin-top: 18px; }
+.warmth .eyebrow { margin: 0 0 6px; }
+.warmth-from { margin: 0 0 14px; }
+@property --warm-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ring::after { content: ""; position: absolute; inset: 6%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: conic-gradient(from var(--warm-a), rgba(240,218,150,0) 0deg 250deg, rgba(240,218,150,.5) 350deg, rgba(240,218,150,0) 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 64%, #000 71%, transparent 75%); mask: radial-gradient(circle, transparent 60%, #000 64%, #000 71%, transparent 75%);
+  filter: blur(6px); }
+.ring.warming::after { animation: warmPass 2.6s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes warmPass { 0% { --warm-a: -40deg; opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { --warm-a: 330deg; opacity: 0; } }
+.ring[data-mode="reveal"] .seat.warm i { --o: 1; --s: 1.45; --g: 18px; background: #f0da96; }
+@media (prefers-reduced-motion: reduce) { .ring.warming::after { animation: none; } }
