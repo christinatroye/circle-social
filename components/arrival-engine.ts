@@ -643,7 +643,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
         '<p class="eyebrow">What to expect</p>',
         `<p class="voice">${esc(start.weekday)} at ${esc(start.time)} UK time${esc(localTime(c.startsAt, start.weekday))}.</p>`,
         CALM ? '<div class="person">' +
-          `<p class="small">The doors open a couple of minutes early, so we can begin together at ${esc(start.time.replace(/(am|pm)$/, ""))}.</p>` +
+          `<p class="small">The doors open a couple of minutes early, so we can begin together at ${esc(start.time)} UK time${esc(localTime(c.startsAt, start.weekday))}.</p>` +
           '<p class="small">An hour to just be present and feel connected with others, and think together about something that matters.</p>' +
           `<p class="small">Christina asks ${esc(c.speaker.split(" ")[0])} a couple of questions, then the room joins in. You&#39;re welcome to speak, or simply listen.</p>` +
           '<p class="small">Nothing is recorded.</p>' +
@@ -666,7 +666,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       seen("reveal_visit");
       intervals.splice(0).forEach(clearInterval);
       setMode("day");
-      setCentre(`<p class="c-title">Your Circle awaits</p><p class="c-sub">${esc(start.time)} UK time</p>`);
+      setCentre(`<p class="c-title">Your Circle awaits</p><p class="c-sub">${esc(mineTime)}</p>`);
       show([
         `<p class="eyebrow">${esc(start.date)}</p>`,
         '<p class="big">Soon.</p>',
