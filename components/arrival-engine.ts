@@ -644,7 +644,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
         `<p class="voice">${esc(start.weekday)} at ${esc(start.time)} UK time${esc(localTime(c.startsAt, start.weekday))}.</p>`,
         CALM ? '<div class="person">' +
           `<p class="small">The doors open a couple of minutes early, so we can begin together at ${esc(start.time)} UK time${esc(localTime(c.startsAt, start.weekday))}.</p>` +
-          '<p class="small">An hour to just be present and feel connected with others, and think together about something that matters.</p>' +
+          '<p class="small">A modern ritual of sorts: an hour to just be present and feel connected with others, and think together about something that matters.</p>' +
           `<p class="small">Christina asks ${esc(c.speaker.split(" ")[0])} a couple of questions, then the room joins in. You&#39;re welcome to speak, or simply listen.</p>` +
           '<p class="small">Nothing is recorded.</p>' +
           '<p class="small">To make a Circle more enjoyable: join from a laptop rather than your phone, sit somewhere quiet and not too bright, and maybe have a cup of tea.</p>' +
