@@ -376,6 +376,39 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
 
   const titleCentre = (sub: string, time = "") => `<p class="c-title">${esc(c.title)}</p><p class="c-sub">${esc(sub)}${time ? `<br>${esc(time)}` : ""}</p>`;
 
+  /* ---------- Warmth: from the reveal, one tap sends a light round the whole circle, like warmth in the room ---------- */
+  const warmth = data.warmth ? { ...data.warmth } : null;
+  /** "Tim", "Tim and Diana", or "Tim, Diana and others". Never a number. */
+  const warmthNames = (names: string[]) => names.length === 1 ? names[0] : names.length === 2 ? `${names[0]} and ${names[1]}` : `${names[0]}, ${names[1]} and others`;
+  function warmthButton() {
+    if (!warmth || warmth.sent) return "";
+    return '<div class="actions stack warmth"><p class="eyebrow">Before you go</p><button class="go beacon" type="button" id="warmth">Send warmth to the circle</button></div>';
+  }
+  /** The light travels once round the ring, warming each seat as it passes, then everything settles. */
+  function ripple() {
+    if (reduce) return;
+    ring.classList.remove("warming"); void ring.offsetWidth; ring.classList.add("warming");
+    // Each seat warms the moment the light's leading edge reaches it. The light moves on the one motion curve,
+    // cubic-bezier(.2,.8,.2,1), from -50deg to 320deg over 2.6s (see warmPass in arrival.css), so find when it gets there.
+    const curve = (t: number) => { const u = 1 - t; return [3 * u * u * t * .2 + 3 * u * t * t * .2 + t ** 3, 3 * u * u * t * .8 + 3 * u * t * t + t ** 3]; };
+    const when = (progress: number) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (curve(mid)[1] < progress) lo = mid; else hi = mid; } return curve(lo)[0]; };
+    seats.forEach(({ el }, k) => {
+      const at = 2600 * when((k * 360 / N + 50) / 370);
+      later(() => el.classList.add("warm"), at);
+      later(() => el.classList.remove("warm"), at + 900);
+    });
+    later(() => ring.classList.remove("warming"), 3000);
+  }
+  function bindWarmth(el: HTMLElement) {
+    const button = el.querySelector<HTMLButtonElement>("#warmth");
+    button?.addEventListener("click", () => void attempt(button, () => actions.sendWarmth(), () => {
+      warmth!.sent = true;
+      ripple();
+      const box = button.parentElement!;
+      box.outerHTML = '<p class="small say">Sent. Everyone will see it when they next open their link.</p>';
+    }));
+  }
+
   /* ---------- Scenes ---------- */
   const S = {
     door() {
@@ -552,7 +585,11 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       setCentre(`<p class="c-title">${esc(c.title)}</p>`);
       // On the day, Enter Circle is the one glowing button; the wall steps back.
       const roomToday = !!c.roomUrl && londonParts(new Date().toISOString()).date === start.date;
+      // Warmth others sent since this guest was last here: their names, and the light passing round the ring once.
+      const from = warmth?.from ?? [];
+      if (from.length) later(ripple, 900);
       show([
+        from.length ? `<p class="eyebrow warmth-from">${esc(warmthNames(from))} sent warmth to everyone here.</p>` : "",
         '<p class="voice" id="arrived">Others joining in this Circle</p>',
         `<div class="person" id="person"><p class="small">${touchLine}</p></div>`,
         roomToday
@@ -560,11 +597,13 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
           : `<div class="room-link"><p class="eyebrow ceremony">The link to the room will appear here on ${esc(start.weekday)}.</p></div>`,
         me.speaker ? "" : '<div class="actions"><button class="quiet" type="button" id="expect">What to expect</button><button class="quiet" type="button" id="cant">I can no longer come</button></div>',
         CALM ? "" : `<div class="actions"><button class="${roomToday ? "go" : "go beacon"}" type="button" id="wall-open">The wall</button></div>`,
+        warmthButton(),
       ].filter(Boolean), el => {
         el.querySelector("#wall-open")?.addEventListener("click", S.wall);
         el.querySelector("#expect")?.addEventListener("click", S.expect);
         el.querySelector("#cant")?.addEventListener("click", S.confirmCancel);
         el.querySelector("#enter-now")?.addEventListener("click", S.enterRoom);
+        bindWarmth(el);
         const tick = () => {
           const out = root.querySelector("#countdown");
           if (!out) return;

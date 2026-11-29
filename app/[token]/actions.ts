@@ -226,3 +226,13 @@ export async function heartWallPost(token: string, postId: string, on: boolean):
   }
   return { ok: true };
 }
+
+/** From the reveal until the Circle starts: warmth sent to everyone in the circle, once per guest. */
+export async function sendWarmth(token: string): Promise<Result> {
+  const found = await owned(token);
+  const now = Date.now();
+  if (!found || now < Date.parse(found.circle.reveal_at) || now > Date.parse(found.circle.starts_at)) return { ok: false, reason: "elsewhere" };
+  const [sent] = await database()`SELECT 1 FROM guest_events WHERE guest_id = ${found.guest.id} AND kind = 'warmth' LIMIT 1`;
+  if (!sent) await logEvent(found.guest.id, "warmth");
+  return { ok: true };
+}

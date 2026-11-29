@@ -5,7 +5,7 @@ import type { ArrivalData } from "@/lib/arrival";
 import { startArrival } from "@/components/arrival-engine";
 import { CircleMark } from "@/components/CircleMark";
 import { ArrivalMusic } from "@/components/ArrivalMusic";
-import { addThisDevice, claimLink, recommendFriend, logAfterStep, logReveal, sendFeedback, wantEarlyAccess, wantNextCircle, requestIntroduction, saveIntroduction, sawIntroduction, setCancelled, shareOnWall, heartWallPost, whoIsHere } from "./actions";
+import { addThisDevice, claimLink, recommendFriend, logAfterStep, logReveal, sendFeedback, wantEarlyAccess, wantNextCircle, requestIntroduction, saveIntroduction, sawIntroduction, sendWarmth, setCancelled, shareOnWall, heartWallPost, whoIsHere } from "./actions";
 
 /** The drifting light in each Circle's own hue: the brightest tone, then two deeper ones. Alien's indigo unless a Circle has its own. */
 const ORB: Record<string, [string, string, string]> = {
@@ -42,6 +42,7 @@ export default function Arrival({ data }: { data: ArrivalData }) {
       sendFeedback: line => sendFeedback(token, line),
       shareOnWall: text => shareOnWall(token, text),
       heartWallPost: (postId, on) => heartWallPost(token, postId, on),
+      sendWarmth: () => sendWarmth(token),
     });
   }, []);
 
