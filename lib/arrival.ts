@@ -38,8 +38,9 @@ export type ArrivalData = {
   praise?: string[];
   /** For the speaker before the Circle: why guests asked for a seat, hand-picked by Christina, without names. */
   reasons?: string[];
-  /** Trust, from the reveal: whether this guest has sent warmth to the circle, and the first names of others who sent it since their last visit, newest first. */
-  warmth?: { sent: boolean; from: string[] };
+  /** Trust, from the reveal: whether this guest has sent warmth to the circle, the first names of others who sent it (newest first),
+   *  and whether any of it arrived since their last visit (then the light passes round the ring). */
+  warmth?: { sent: boolean; from: string[]; fresh: boolean };
 };
 
 /** Steps on the after-Circle page, logged once per guest so the host can see how far each person went. */

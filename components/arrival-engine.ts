@@ -102,7 +102,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
   const GLIMPSE = c.slug === "alien";
   // Trust keeps the reveal calm: no wall, and no introduction requests, before or after the Circle.
   const CALM = c.slug === "trust";
-  const touchLine = CALM ? "Touch any seat to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
+  const touchLine = CALM ? "Each dot is someone coming. Touch one to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
   // After Perfect, the next Circle is Trust with Jimmy Wales: guests can ask for a place.
   const TRUST_NEXT = c.slug === "perfect";
   // The speaker reads why guests are coming right after the welcome, before their bio.
@@ -378,8 +378,8 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
 
   /* ---------- Warmth: from the reveal, one tap sends a light round the whole circle, like warmth in the room ---------- */
   const warmth = data.warmth ? { ...data.warmth } : null;
-  /** "Tim", "Tim and Diana", or "Tim, Diana and others". Never a number. */
-  const warmthNames = (names: string[]) => names.length === 1 ? names[0] : names.length === 2 ? `${names[0]} and ${names[1]}` : `${names[0]}, ${names[1]} and others`;
+  /** "Tim and others", or "Tim, Diana and others": always "and others", so sending reads as what everyone does. Never a number. */
+  const warmthNames = (names: string[]) => names.length === 1 ? `${names[0]} and others` : `${names[0]}, ${names[1]} and others`;
   function warmthButton() {
     if (!warmth || warmth.sent) return "";
     return '<div class="actions stack warmth"><p class="eyebrow">Before you go</p><button class="go beacon" type="button" id="warmth">Send warmth to the circle</button></div>';
@@ -585,9 +585,9 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       setCentre(`<p class="c-title">${esc(c.title)}</p>`);
       // On the day, Enter Circle is the one glowing button; the wall steps back.
       const roomToday = !!c.roomUrl && londonParts(new Date().toISOString()).date === start.date;
-      // Warmth others sent since this guest was last here: their names, and the light passing round the ring once.
+      // Who has sent warmth, always; the light passes round the ring once when some of it is new since this guest was last here.
       const from = warmth?.from ?? [];
-      if (from.length) later(ripple, 900);
+      if (warmth?.fresh) later(ripple, 900);
       show([
         from.length ? `<p class="eyebrow warmth-from">${esc(warmthNames(from))} sent warmth to everyone here.</p>` : "",
         '<p class="voice" id="arrived">Others joining in this Circle</p>',
