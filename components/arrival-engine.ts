@@ -642,6 +642,13 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       show([
         '<p class="eyebrow">What to expect</p>',
         `<p class="voice">${esc(start.weekday)} at ${esc(start.time)} UK time${esc(localTime(c.startsAt, start.weekday))}.</p>`,
+        CALM ? '<div class="person">' +
+          `<p class="small">The doors open a couple of minutes early, so we can begin together at ${esc(start.time.replace(/(am|pm)$/, ""))}.</p>` +
+          '<p class="small">An hour to just be present and feel connected with others, and think together about something that matters.</p>' +
+          `<p class="small">Christina asks ${esc(c.speaker.split(" ")[0])} a couple of questions, then the room joins in. You&#39;re welcome to speak, or simply listen.</p>` +
+          '<p class="small">Nothing is recorded.</p>' +
+          '<p class="small">To make a Circle more enjoyable: join from a laptop rather than your phone, sit somewhere quiet and not too bright, and maybe have a cup of tea.</p>' +
+          '<p class="small">Please keep your camera on.</p></div>' :
         `<div class="person"><p class="small">The doors open at ${esc(doors.time)}${esc(doorsLocal && " UK time" + doorsLocal)}. Come a couple of minutes early, so we can begin together at ${esc(start.time.replace(/(am|pm)$/, ""))}.</p>` +
           '<p class="small">This is a space where you don&#39;t need to sell, buy, or prove anything. Just be in the room.</p>' +
           `<p class="small">${esc(SPEAKER_NOTES[c.title] ?? `${c.speaker.split(" ")[0]} will take us through a few slides, with plenty of space for questions.`)}</p>` +
