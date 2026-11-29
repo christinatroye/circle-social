@@ -102,7 +102,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
   const GLIMPSE = c.slug === "alien";
   // Trust keeps the reveal calm: no wall, and no introduction requests, before or after the Circle.
   const CALM = c.slug === "trust";
-  const touchLine = CALM ? "Touch any seat to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
+  const touchLine = CALM ? "Each dot is someone coming. Touch one to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
   // After Perfect, the next Circle is Trust with Jimmy Wales: guests can ask for a place.
   const TRUST_NEXT = c.slug === "perfect";
   // The speaker reads why guests are coming right after the welcome, before their bio.
