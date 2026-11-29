@@ -379,7 +379,10 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
   /* ---------- Warmth: from the reveal, one tap sends a light round the whole circle, like warmth in the room ---------- */
   const warmth = data.warmth ? { ...data.warmth } : null;
   /** "Tim and others", or "Tim, Diana and others": always "and others", so sending reads as what everyone does. Never a number. */
-  const warmthNames = (names: string[]) => names.length === 1 ? `${names[0]} and others` : `${names[0]}, ${names[1]} and others`;
+  // A guest who has sent warmth sees themselves first: "You, Katie and others".
+  const warmthNames = (names: string[], you: boolean) =>
+    you ? (names.length ? `You, ${names[0]} and others` : "You") :
+    names.length === 1 ? `${names[0]} and others` : `${names[0]}, ${names[1]} and others`;
   function warmthButton() {
     if (!warmth || warmth.sent) return "";
     return '<div class="actions stack warmth"><p class="eyebrow">Before you go</p><button class="go beacon" type="button" id="warmth">Send warmth to the circle</button></div>';
@@ -589,7 +592,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
       const from = warmth?.from ?? [];
       if (warmth?.fresh) later(ripple, 900);
       show([
-        from.length ? `<p class="eyebrow warmth-from">${esc(warmthNames(from))} sent warmth to everyone here.</p>` : "",
+        from.length || warmth?.sent ? `<p class="eyebrow warmth-from">${esc(warmthNames(from, Boolean(warmth?.sent)))} sent warmth to everyone here.</p>` : "",
         '<p class="voice" id="arrived">Others joining in this Circle</p>',
         `<div class="person" id="person"><p class="small">${touchLine}</p></div>`,
         roomToday
