@@ -118,6 +118,12 @@ body.inside .orb { opacity: 1; }
 .ring[data-mode="day"] .seat.you i { --o: 1; --s: 1.4; --g: 16px; }
 /* On the day the bios stay readable until the Circle starts. */
 .ring[data-mode="day"] .seat { pointer-events: auto; }
+/* Trust: first names beside the seats, softly, once everyone is revealed. */
+.seat .name { position: absolute; left: calc(var(--dx) * 16px); top: calc(var(--dy) * 14px); transform: translate(var(--ax), -50%);
+  font-size: 12px; font-weight: 300; line-height: 1; letter-spacing: .04em; color: rgba(239,227,207,.6); white-space: nowrap;
+  opacity: 0; transition: opacity 1.2s var(--curve), color .9s var(--curve); }
+.ring[data-mode="reveal"] .seat .name, .ring[data-mode="day"] .seat .name { opacity: 1; }
+.ring[data-mode="reveal"] .seat:hover .name, .ring[data-mode="reveal"] .seat.sel .name { color: var(--pearl); }
 .ring[data-mode="day"] .seat:hover i { --o: .95; --s: 1.3; }
 .ring[data-mode="day"] .seat.sel i { --o: 1; --s: 1.7; --g: 22px; background: var(--pearl); }
 
