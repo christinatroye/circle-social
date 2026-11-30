@@ -81,7 +81,7 @@ export async function warmthFor(circleId: string, guestId: string, since: string
     SELECT g.first_name, max(e.at) > coalesce(${since}::timestamptz, '-infinity'::timestamptz) AS fresh
     FROM guest_events e JOIN guests g ON g.id = e.guest_id
     WHERE g.circle_id = ${circleId} AND g.id <> ${guestId} AND g.cancelled_at IS NULL AND e.kind = 'warmth'
-    GROUP BY g.id, g.first_name ORDER BY max(e.at) DESC LIMIT 3
+    GROUP BY g.id, g.first_name ORDER BY max(e.at) DESC
   `;
   return { sent: Boolean(mine), from: rows.map(row => String(row.first_name)), fresh: rows.some(row => Boolean(row.fresh)) };
 }
