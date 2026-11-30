@@ -102,7 +102,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
   const GLIMPSE = c.slug === "alien";
   // Trust keeps the reveal calm: no wall, and no introduction requests, before or after the Circle.
   const CALM = c.slug === "trust";
-  const touchLine = CALM ? "Each dot is someone coming. Touch one to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
+  const touchLine = CALM ? "Touch a name to read their bio." : "Touch any seat to read their bio. If there&#39;s someone you&#39;d like to meet, ask us to introduce you.";
   // After Perfect, the next Circle is Trust with Jimmy Wales: guests can ask for a place.
   const TRUST_NEXT = c.slug === "perfect";
   // The speaker reads why guests are coming right after the welcome, before their bio.
@@ -137,6 +137,16 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
     el.type = "button";
     el.className = "seat" + ((person?.speaker || (you && me.speaker)) ? " speaker" : "") + (person?.host ? " host" : "") + (you ? " you" : "") + (logoOf.has(k) ? "" : " extra");
     el.innerHTML = "<i></i>";
+    // Trust: each seat carries its first name beside it, outside the ring, shown once the others are revealed.
+    if (CALM && (person || you)) {
+      const t = -Math.PI / 2 + k * 2 * Math.PI / N, dx = Math.cos(t), dy = Math.sin(t);
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = you ? "You" : person!.first;
+      name.style.setProperty("--dx", dx.toFixed(3)); name.style.setProperty("--dy", dy.toFixed(3));
+      name.style.setProperty("--ax", Math.abs(dx) < 0.25 ? "-50%" : dx > 0 ? "0%" : "-100%");
+      el.appendChild(name);
+    }
     el.tabIndex = -1;
     el.setAttribute("aria-hidden", "true");
     el.setAttribute("aria-label", you ? "You" : person?.name ?? "A guest");
@@ -599,7 +609,7 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
         `<div class="person" id="person"><p class="small">${touchLine}</p></div>`,
         roomToday
           ? `<div class="room-link"><p class="eyebrow ceremony">Tonight&#39;s room:</p><p class="small countdown" id="countdown"></p><div class="actions"><button class="go beacon portal" type="button" id="enter-now">Enter Circle</button></div><p class="small">The doors open at ${esc(doors.time)} UK time${esc(localTime(doorsAt, doors.weekday))}.</p></div>`
-          : `<div class="room-link"><p class="eyebrow ceremony">The link to the room will appear here on ${esc(start.weekday)}.</p></div>`,
+          : `<div class="room-link"><p class="eyebrow ceremony">The link to the room will appear here soon.</p></div>`,
         me.speaker ? "" : '<div class="actions"><button class="quiet" type="button" id="expect">What to expect</button><button class="quiet" type="button" id="cant">I can no longer come</button></div>',
         CALM ? "" : `<div class="actions"><button class="${roomToday ? "go" : "go beacon"}" type="button" id="wall-open">The wall</button></div>`,
         warmthButton(),
