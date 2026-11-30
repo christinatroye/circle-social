@@ -388,10 +388,10 @@ export function startArrival(root: HTMLElement, data: ArrivalData, actions: Arri
 
   /* ---------- Warmth: from the reveal, one tap sends a light round the whole circle, like warmth in the room ---------- */
   const warmth = data.warmth ? { ...data.warmth } : null;
-  // Up to three of the most recent senders, in the order they sent, always "and others", never a number:
-  // "Christina, Katie, Marius and others". A guest who has sent sees "You, Katie, Marius and others".
+  // Everyone who has sent, in the order they sent, always "and others", never a number:
+  // "Christina, Katie, Marius, Victoria and others". A guest who has sent sees "You, Katie, Marius, Victoria and others".
   const warmthNames = (names: string[], you: boolean) => {
-    const shown = names.slice(0, you ? 2 : 3).reverse();
+    const shown = [...names].reverse();
     const all = you ? ["You", ...shown] : shown;
     return all.length === 1 && you ? "You" : `${all.join(", ")} and others`;
   };
