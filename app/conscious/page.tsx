@@ -8,7 +8,7 @@ import "../perfect/perfect.css";
 import "./conscious.css";
 
 const title = "Conscious, a Circle with Anil Seth";
-const description = "Could a machine ever be conscious? Saturday 30 January, online.";
+const description = "Could a machine ever be conscious? Wednesday 20 January, online.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +38,7 @@ export default function ConsciousPage() {
           <p>As machines become more intelligent, we are confronted with a question we haven’t yet answered about ourselves: what does it mean to be conscious?</p>
         </div>
 
-        <p className="event-when event-when-end">Saturday 30 January · 6pm UK</p>
+        <p className="event-when event-when-end">Wednesday 20 January · 6pm UK</p>
         <p className="event-opens">Anil opens, then the room joins in. You’re welcome to speak, or simply listen.</p>
         <p className="event-facts">Small group. Invite only. Online. Not recorded.</p>
         <ApplyForSeat event="conscious" className="conscious-apply" />
