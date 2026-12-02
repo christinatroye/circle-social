@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<base href="/make-demo/">
+<meta property="og:title" content="Host a Circle">
+<meta property="og:image" content="https://in.entercircle.co/make-demo/thumb.jpg">
+<title>Host a Circle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;1,9..144,200;1,9..144,300&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* One dark room. Each step replaces the last in the same place, like the film. */
+:root{
+  --night:#03090b; --deep:#071b1e; --teal:#0e3439; --glow:#8fe0e6; --ink:#eef6f6; --soft:#a9c6c8; --faint:#5f8589; --cream:#efeae2;
+  --display:'Fraunces',Georgia,'Times New Roman',serif; --body:'Jost',system-ui,-apple-system,sans-serif; --mono:'Jost',system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-weight:300;font-size:16px;overflow-x:hidden}
+.stage{position:relative;min-height:100%;display:grid;place-items:center;padding-block:72px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:none}
+#her{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 42%,var(--teal) 0%,var(--deep) 45%,var(--night) 100%)}
+.stage::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 72% 12%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 33% 74%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 88% 64%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 52% 34%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 8% 86%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 63% 90%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 93% 28%,#fff5 50%,transparent 51%)}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding-block:20px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-variation-settings:'opsz' 84;font-size:13px;letter-spacing:.46em;color:var(--ink)}
+.mark svg{fill:var(--ink)}
+.demo{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+.view{width:100%;max-width:980px;display:none;flex-direction:column;align-items:center;text-align:center;gap:28px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.view.on{display:flex}
+@keyframes rise{from{opacity:0;filter:blur(10px);transform:scale(.985)}to{opacity:1;filter:none;transform:none}}
+.eyebrow{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:200;font-size:clamp(38px,6.2vw,72px);line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:italic}
+h2{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:200;font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:0;text-wrap:balance}
+p.lede{margin:0;max-width:34em;color:var(--soft);font-size:17px;line-height:1.6;text-wrap:balance}
+form.ask{display:grid;gap:22px;width:min(560px,100%);margin-top:8px}
+.field{display:grid;gap:6px;text-align:left}
+.field label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.field input,.field select{background:transparent;border:0;border-bottom:1px solid #8fe0e64d;color:var(--ink);font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:300;font-size:26px;padding:6px 0 10px;outline:none;border-radius:0;width:100%}
+.field input:focus{border-bottom-color:var(--glow)}
+.field input::placeholder{color:#5f858999;font-style:italic}
+.btn{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 34px;border-radius:999px;border:1px solid #c6eef280;color:#f2fbfb;background:radial-gradient(closest-side,#c6eef240,#8fd8e01c 70%,#8fd8e00c);font-family:var(--body);font-size:16px;letter-spacing:.02em;cursor:pointer;animation:beacon 3.2s ease-in-out infinite;text-decoration:none}
+.btn:hover{background:radial-gradient(closest-side,#c6eef266,#8fd8e033 70%,#8fd8e014)}
+.btn:focus-visible,.ghost:focus-visible,.field input:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+.ghost{background:none;border:0;color:var(--soft);font-family:var(--body);font-size:14px;letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a9c6c855}
+@keyframes beacon{0%,100%{box-shadow:0 0 18px #8fe0e633}50%{box-shadow:0 0 46px #8fe0e66b,0 0 0 6px #8fe0e612}}
+.hint{font-size:13px;color:var(--faint)}
+
+/* the reading: her world gathered from her site */
+.reading{display:grid;gap:30px;width:100%;max-width:760px}
+.line{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;text-align:left;min-height:64px}
+.line .k{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+.line .v{min-width:0}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw i{width:44px;height:44px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px #ffffff22;transform:scale(0);transition:transform .9s cubic-bezier(.2,1.4,.3,1),border-radius 1.2s}
+.sw i.in{transform:scale(1)}
+.sw.chosen i:not(.keep){transform:scale(.0)}
+.sw.chosen i.keep{width:120px;border-radius:22px;transition:width 1.2s cubic-bezier(.2,.8,.2,1),border-radius 1.2s,transform .9s}
+.words{font-family:var(--display);font-variation-settings:'opsz' 84;font-style:italic;font-weight:300;font-size:24px;min-height:1.3em}
+.deck{display:flex;gap:10px;flex-wrap:wrap;perspective:800px}
+.deck .c{width:54px;aspect-ratio:2/3;border-radius:4px;background:var(--cream);padding:3px;transform:rotateY(180deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;position:relative}
+.deck .c img{width:100%;height:100%;object-fit:cover;border-radius:2px;display:block;backface-visibility:hidden}
+.deck .c::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--teal);border:1px solid #8fe0e655;backface-visibility:hidden;transform:rotateY(180deg)}
+.deck .c.up{transform:none}
+.deck .c.pick{box-shadow:0 0 0 2px var(--glow),0 0 30px #8fe0e688}
+.status{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);min-height:1.4em}
+
+/* the film */
+.film{position:fixed;inset:0;z-index:20;background:#000;display:none}
+.film.on{display:block}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film .skip{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#cfe9ee;background:#0009;border:1px solid #8fe0e644;border-radius:999px;padding:10px 16px;cursor:pointer}
+
+/* ready */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%}
+.tile{display:grid;gap:12px;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.tile .pic{aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #8fe0e633,0 20px 50px #0008;transition:box-shadow .3s,transform .3s}
+.tile:hover .pic{box-shadow:0 0 0 1px #8fe0e699,0 0 40px #8fe0e633;transform:translateY(-2px)}
+.tile .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tile b{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:300;font-size:20px}
+.tile span{font-size:14px;color:var(--soft);line-height:1.5}
+.say{display:flex;gap:12px;width:min(620px,100%);align-items:end}
+.say .field{flex:1;min-width:0}
+.say .field input{font-size:18px}
+.note{font-size:14px;color:var(--soft);min-height:1.4em}
+.big{width:100%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #8fe0e633,0 30px 80px #000a}
+.big img{display:block;width:100%}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center}
+.done{font-family:var(--display);font-variation-settings:'opsz' 84;font-style:italic;font-size:22px;color:var(--ink)}
+
+.think{display:grid;gap:26px;width:100%;max-width:780px;text-align:left}
+.step{display:grid;grid-template-columns:130px 1fr;gap:20px;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.step.in{opacity:1;transform:none}
+.step .k{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);padding-top:6px}
+.step .v{display:grid;gap:10px;min-width:0}
+.obs{margin:0;font-size:17px;line-height:1.55;color:var(--ink)}
+.thought{margin:0;font-family:var(--display);font-variation-settings:'opsz' 84;font-style:italic;font-weight:300;font-size:19px;line-height:1.45;color:var(--glow);opacity:0;transition:opacity 1s}
+.thought.in{opacity:1}
+.pal{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft)}
+.pal span{display:flex;align-items:center;gap:8px;opacity:0;transform:scale(.6);transition:opacity .7s,transform .7s cubic-bezier(.2,1.4,.3,1)}
+.pal span.in{opacity:1;transform:none}
+.pal i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff22}
+.sw.fade i{transform:scale(.5);opacity:.35}
+.sw i{transition:transform .9s cubic-bezier(.2,1.4,.3,1),opacity .9s}
+.make{display:none;width:100%;gap:18px;flex-direction:column;align-items:center}
+.make.on{display:flex}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%}
+.piece{display:grid;gap:8px;text-align:left;opacity:.18;filter:blur(3px);transition:opacity 1s,filter 1s}
+.piece.in{opacity:1;filter:none}
+.piece .pic,.tile .pic{aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #8fe0e633,0 20px 50px #0008}
+.piece .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.piece b{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:300;font-size:18px}
+.piece span{font-size:13px;color:var(--soft);line-height:1.45}
+@media (max-width:900px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.step{grid-template-columns:1fr;gap:6px}}
+@media (max-width:720px){.trio{grid-template-columns:1fr}.line{grid-template-columns:1fr;gap:8px}.say{flex-direction:column;align-items:stretch}}
+
+/* Circle's own colours until Circle chooses hers */
+body{transition:color 2s}
+#cream{position:fixed;inset:0;background:#eae3d5;z-index:0;opacity:0;transition:opacity 2.6s ease;pointer-events:none}
+.stage>*{position:relative;z-index:1}
+.stage::before{transition:opacity 2.6s}
+body.circle{--ink:#17110d;--soft:#5c5249;--faint:#8b7f73;--glow:#7d5f2a}
+body.circle #cream{opacity:1}
+body.circle .stage::before{opacity:0}
+body.circle .field input,body.circle .field select{border-bottom-color:#17110d33}
+body.circle .field input::placeholder{color:#8b7f7399}
+body.circle .btn{color:#f3ead9;background:radial-gradient(circle at 50% 35%,#3b2a1f,#17110d 75%);border:1px solid #c9a56a66;animation:ember 3.2s ease-in-out infinite}
+@keyframes ember{0%,100%{box-shadow:0 0 18px #d9b36f33}50%{box-shadow:0 0 40px #d9b36f66,0 0 0 6px #d9b36f14}}
+body.circle .sw i{box-shadow:inset 0 0 0 1px #17110d22}
+.mark,.demo,.ghost{transition:color 2s}
+.mark svg{transition:fill 2s}
+
+/* guest walk-through */
+body.guest .stage{padding-top:120px}
+.door{gap:22px;position:relative}
+.orb{width:260px;height:180px;border-radius:50%;background:radial-gradient(closest-side,#7fd3d9cc,#3a9aa255 55%,transparent);filter:blur(18px);animation:breathe 6s ease-in-out infinite;margin-bottom:-20px}
+@keyframes breathe{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+.door h2 em{font-size:.6em}
+form.slim{width:min(380px,100%)}
+form.slim .field input{font-size:20px;text-align:center}
+form.slim .field label{text-align:center}
+.selfie{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d5a60,#0a2528 70%);box-shadow:0 0 0 1px #8fe0e655,0 0 60px #8fe0e633;display:grid;place-items:center;font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:200;font-size:72px;color:var(--ink)}
+.tog{font-size:13px;color:var(--soft);border:1px solid #8fe0e644;border-radius:999px;padding:8px 14px}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;width:100%}
+.journey .tile small{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--faint)}
+.journey .tile b{font-size:18px}
+.pic.chk{display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 35%,#2b7c83,#071b1e 75%);font-size:11px;line-height:2;color:var(--soft);text-align:center}
+@media (max-width:900px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* listing, on Circle's own page */
+.fields{gap:28px;align-items:end}
+.fields .field{width:min(240px,100%)}
+.fields .field input{font-size:20px;color-scheme:light}
+.lu{width:100%;max-width:960px;background:#f6f1e8;color:#17110d;border-radius:14px;box-shadow:0 1px 0 #17110d14,0 30px 80px #17110d22;text-align:left;overflow:hidden}
+.lu-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid #17110d14;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#8b7f73}
+.mark.sm{font-size:11px;color:#17110d}.mark.sm svg{fill:#17110d}
+.lu-grid{display:grid;grid-template-columns:300px 1fr;gap:36px;padding:30px}
+.lu-cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.lu-k{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8b7f73;margin:18px 0 8px}
+.lu-host{display:flex;align-items:center;gap:10px;margin:0;font-size:15px}
+.lu-host img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.lu-tags{display:flex;gap:10px;align-items:center;margin:0}
+.pill{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#17110d;border:1px solid #17110d33;border-radius:999px;padding:5px 10px}
+.lu-tag{margin:0;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#7d5f2a}
+.lu h3{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:200;font-size:clamp(34px,4.6vw,52px);line-height:1;margin:10px 0 4px}
+.lu-sub{margin:0 0 20px;font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:300;font-size:19px;color:#5c5249}
+.lu-row{display:flex;gap:14px;align-items:center;margin:12px 0;font-size:14px;line-height:1.45;color:#5c5249}
+.lu-row strong{color:#17110d;font-weight:400;font-size:15px}
+.cal{width:44px;height:48px;border-radius:8px;border:1px solid #17110d22;display:grid;grid-template-rows:16px 1fr;overflow:hidden;text-align:center;flex:none}
+.cal b{font-size:9px;letter-spacing:.14em;font-weight:500;background:#17110d0d;line-height:16px;color:#8b7f73}
+.cal i{font-style:normal;font-size:18px;line-height:30px;color:#17110d}
+.cal.ring{display:grid;place-items:center;grid-template-rows:none;color:#7d5f2a}
+.lu-card{margin:22px 0 6px;border:1px solid #17110d1a;border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:#fffaf3}
+.lu-card p{margin:0;font-size:14px;color:#5c5249}
+.lu-card .lu-price{grid-column:1;font-family:var(--display);font-variation-settings:'opsz' 84;font-size:28px;font-weight:300;color:#17110d}
+.lu-card .btn{grid-column:2;grid-row:1/span 3;pointer-events:none}
+.lu-card .lu-few{font-size:12px;color:#8b7f73}
+.lu-about{margin:0;font-size:15px;line-height:1.65;color:#3d342d;max-width:36em}
+@media (max-width:760px){.lu-grid{grid-template-columns:1fr;padding:20px;gap:8px}.lu-card{grid-template-columns:1fr}.lu-card .btn{grid-column:1;grid-row:auto;margin-top:10px}}
+
+.stage>*,header{transition:opacity .7s}
+body.swap .stage>*,body.swap header{opacity:0}
+[hidden]{display:none!important}
+.sound{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--soft)}
+.gm{display:none}
+.big{width:min(100%,calc((100svh - 330px) * 1.6))}
+.film video{background:#000}
+@media (max-aspect-ratio:1/1){.film video{object-fit:contain}}
+@media (max-width:720px){
+  header{padding-block:14px;background:linear-gradient(var(--hdr,#03090bcc),transparent);}
+  body.circle header{--hdr:#eae3d5ee}
+  .demo{display:none}
+  header .row{gap:14px!important}
+  .ghost{font-size:13px}
+  .stage{padding-block:76px 40px}
+  body.guest .stage{padding-top:104px}
+      .gm{display:inline;color:var(--soft)}
+  h1{font-size:clamp(34px,10vw,44px)}
+  h2{font-size:clamp(26px,7.6vw,34px)}
+  p.lede{font-size:16px}
+  .view{gap:22px}
+  .big{width:100%;border-radius:10px}
+  .think{gap:20px}
+  .step .k{padding-top:0}
+  .obs{font-size:16px}.thought{font-size:17px}
+  .quad,.journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .journey .tile:first-child{grid-column:1/-1}
+  .piece b,.journey .tile b{font-size:16px}
+  .piece span,.tile span{font-size:12px}
+  .orb{width:200px;height:140px}
+  .selfie{width:170px;height:170px;font-size:56px}
+  .field input,.field select{font-size:22px}
+  .lu{border-radius:12px}
+  .lu-bar span:last-child{display:none}
+}
+
+/* the tour: their evening, played for you */
+.tour{position:fixed;inset:0;z-index:18;background:#030a0c;display:none;overflow:hidden}
+.tour.on{display:block}
+.tscreen{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.tscreen.on{opacity:1}
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;background:radial-gradient(70% 60% at 50% 42%,#0e3439,#071b1e 45%,#03090b)}
+.intro h2{max-width:14em;color:#eef6f6}
+.intro .eyebrow{color:#a9c6c8}.intro .lede{color:#a9c6c8}
+.shot>img,.typed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.typed{position:absolute;inset:0;clip-path:inset(0 100% 100% 0)}
+#t-film{background:#000}#t-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#tbg{display:none!important}
+
+.inv{position:absolute;inset:0;display:flex;align-items:flex-start;overflow:auto;scrollbar-width:none;background:radial-gradient(70% 60% at 70% 40%,#0e3439 0%,#071b1e 55%,#030b0c 100%);color:#e6f1f1}
+.inv::-webkit-scrollbar{display:none}
+.inv-photo{flex:1 1 50%;position:sticky;top:0;height:100%;min-height:100%;overflow:hidden}
+.inv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.inv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 62%,#061719)}
+.inv-mark{position:absolute;left:28px;top:24px;z-index:1}.inv-mark svg{fill:#1a140e}
+.inv-copy{flex:1 1 50%;max-width:660px;padding:84px 72px 240px;font-size:16px;line-height:1.75;color:#dcebeb}
+.inv-copy p{margin:0 0 16px}
+.inv-h{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:200;font-size:clamp(44px,5vw,68px);line-height:1;margin:0;color:#eef6f6}
+.inv-sub{color:#9fd8dc;margin:12px 0 36px!important}
+.inv-q{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:300;font-size:24px;line-height:1.35;color:#f2f9f9}
+.inv-when{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#9fd8dc;margin-top:30px!important}
+.inv-small{font-size:14px;color:#a9c6c8}
+.inv-btn{margin-top:18px;pointer-events:none}
+.glow{position:absolute;z-index:4;pointer-events:none;opacity:0;overflow:hidden;mix-blend-mode:screen;transition:opacity .35s ease,background .3s ease}
+.glow::before{content:"";position:absolute;top:-60%;bottom:-60%;left:-70%;width:55%;background:linear-gradient(100deg,transparent 0%,#d9fbfd00 10%,#d9fbfd99 50%,#d9fbfd00 90%,transparent 100%);transform:skewX(-18deg)}
+.glow.on{opacity:1}
+.glow.on::before{animation:sweep 1.15s cubic-bezier(.45,.05,.3,1) forwards}
+.glow.press{background:#bff0f42e}
+@keyframes sweep{from{left:-70%}to{left:130%}}
+.cursor{display:none!important;position:absolute;left:0;top:0;z-index:5;filter:drop-shadow(0 3px 6px #0009);transition:transform 1.1s cubic-bezier(.45,.05,.25,1),opacity .4s;opacity:0;will-change:transform}
+.cursor.on{opacity:1}
+.cursor.press{scale:.86}
+.ripple{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #cff4f6;z-index:4;opacity:0;pointer-events:none}
+.ripple.go{animation:rip .7s ease-out}
+@keyframes rip{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+.tcap{padding:16px 24px!important;position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;width:min(640px,calc(100% - 32px));display:grid;gap:4px;padding:14px 20px;border-radius:16px;background:#031113cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px #8fe0e62e,0 16px 40px #0008;text-align:center;transition:opacity .6s}
+.tcap.new{animation:capin 1.2s ease}
+@keyframes capin{0%{opacity:0;transform:translate(-50%,10px)}100%{opacity:1;transform:translate(-50%,0)}}
+.tn{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8fe0e6}
+.tl{font-family:var(--display);font-variation-settings:'opsz' 84;font-weight:300;font-size:21px;line-height:1.4;color:#eef6f6}
+.tctl{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:8px}
+.tbtn{font-family:var(--body);font-size:12px;letter-spacing:.06em;color:#cfe9ee;background:#031113b3;border:1px solid #8fe0e644;border-radius:999px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(8px)}
+.tbtn:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+button.sound{background:none;border:1px solid currentColor;border-radius:999px;padding:10px 18px;font-family:var(--body);cursor:pointer;color:var(--ink)}
+button.sound[aria-pressed="true"]{box-shadow:0 0 24px #d9b36f55}
+@media (max-width:720px){
+  .inv{display:block}
+  .inv-photo{position:relative;height:62vh;min-height:0}
+  .inv-photo::after{background:linear-gradient(180deg,transparent 60%,#061719)}
+  .inv-copy{padding:28px 22px 160px;font-size:15px}
+  .tl{font-size:16px}.tcap{padding:12px 16px}
+  .tctl{left:12px;transform:none;top:calc(10px + env(safe-area-inset-top,0px))}
+  .tbtn{padding:6px 11px;font-size:11px}
+  .tcap{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:9px 14px;gap:2px}
+  .tl{font-size:14px;line-height:1.35}.tn{font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="mark"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="9" r="1.25"/><circle cx="26.47" cy="11.1" r="1.25" opacity=".65"/><circle cx="30.46" cy="16.6" r="1.25" opacity=".65"/><circle cx="30.46" cy="23.4" r="1.25"/><circle cx="26.47" cy="28.9" r="1.25" opacity=".65"/><circle cx="20" cy="31" r="1.25" opacity=".65"/><circle cx="13.53" cy="28.9" r="1.25"/><circle cx="9.54" cy="23.4" r="1.25" opacity=".65"/><circle cx="9.54" cy="16.6" r="1.25" opacity=".65"/><circle cx="13.53" cy="11.1" r="1.25"/></svg>CIRCLE</span>
+  <span class="row" style="gap:18px"><button class="ghost" id="back" type="button" hidden>Back</button><button class="ghost" id="restart" type="button">Start again</button><span class="demo">Preview for Betina</span></span>
+</header>
+
+<div id="her"></div><div id="cream"></div>
+<main class="stage">
+  <!-- 1. one line -->
+  <section class="view on" id="v-start" aria-labelledby="h-start">
+    <p class="eyebrow">Host a Circle</p>
+    <h1 id="h-start">What would you like <em>to host?</em></h1>
+    <p class="lede">Tell us in a few words and share your website. Circle reads your world and designs the whole evening from it: your invitation, the arrival, your room and the closing.</p>
+    <form class="ask" id="ask">
+      <div class="field"><label for="what">Your Circle</label><input id="what" value="A tarot circle" autocomplete="off"></div>
+      <div class="field"><label for="site">Your website</label><input id="site" value="bornwitchy.co" autocomplete="off" inputmode="url"></div>
+      <button class="btn" type="submit">Make my Circle</button>
+    </form>
+    <p class="hint">Takes about a minute. Nothing is sent to anyone.</p>
+    <audio id="song" src="soundtrack.mp3" preload="auto"></audio>
+  </section>
+
+  <!-- 2. the reading -->
+  <section class="view" id="v-read" aria-live="polite">
+    <p class="eyebrow" id="read-title">Circle is reading bornwitchy.co</p>
+    <div class="think">
+      <div class="step" id="t1"><span class="k">What we see</span><div class="v"><p class="obs">A modern house of tarot. Your own deck, <em>Cosmic Codes</em>, laid in a ring around a light on a night sky.</p><p class="thought">Your cards already sit in a circle around a light. That is a Circle.</p></div></div>
+      <div class="step" id="t2"><span class="k">Your colours</span><div class="v"><div class="sw" id="sw"><i style="background:#680228"></i><i style="background:#e7ddd1"></i><i style="background:#3f44c5"></i><i style="background:#ffcec6"></i><i style="background:#deff94"></i></div>
+        <p class="thought" id="col-thought">Oxblood and lime are your shop. For an evening together we take the colour from your deck instead: the High Priestess, the card of intuition.</p>
+        <div class="pal" id="pal"><span><i style="background:#030b0c"></i>Night</span><span><i style="background:#0e3439"></i>Deep water</span><span><i style="background:#2c8d96"></i>Priestess turquoise</span><span><i style="background:#bff0f4"></i>Halo</span><span><i style="background:#efeae2"></i>Card cream</span></div></div></div>
+      <div class="step" id="t3"><span class="k">Your words</span><div class="v"><p class="obs words" id="words"></p><p class="thought">This becomes the last thing your guests read.</p></div></div>
+    </div>
+    <div class="make" id="make">
+      <p class="eyebrow">Making your Circle</p>
+      <div class="quad">
+        <div class="piece" id="m1"><div class="pic"><img src="invite.jpg" alt=""></div><b>The invitation</b><span>Your story, beautifully written, with your photo.</span></div>
+        <div class="piece" id="m2"><div class="pic"><img src="poster.jpg" alt=""></div><b>The arrival</b><span>Melting colour becomes the High Priestess, your deck circles a crystal.</span></div>
+        <div class="piece" id="m3"><div class="pic"><img src="room.jpg" alt=""></div><b>The room</b><span>Everyone in a ring around one light, in your turquoise.</span></div>
+        <div class="piece" id="m4"><div class="pic"><img src="closing.jpg" alt=""></div><b>The closing</b><span>Your line stays with them as they leave.</span></div>
+      </div>
+    </div>
+    <p class="status" id="status"></p>
+    <div class="row" id="walk" hidden><button class="btn" id="walkgo" type="button">Walk through your experience</button></div>
+  </section>
+
+  <!-- 4. the whole thing -->
+  <section class="view" id="v-overview" aria-labelledby="h-over">
+    <p class="eyebrow">Your Circle, from invitation to goodbye</p>
+    <h1 id="h-over"><em>Cosmic Codes</em></h1>
+    <div class="journey">
+      <button class="tile" data-go="invite"><div class="pic"><img src="invite.jpg" alt=""></div><small>1</small><b>The invitation</b><span>What your guests receive.</span></button>
+      <button class="tile" data-go="door"><div class="pic"><img src="checkin.jpg" alt=""></div><small>2</small><b>Check in</b><span>Name, a word, camera.</span></button>
+      <button class="tile" data-go="film"><div class="pic"><img src="poster.jpg" alt=""></div><small>3</small><b>The arrival</b><span>Thirty seconds made from your deck.</span></button>
+      <button class="tile" data-go="room"><div class="pic"><img src="room.jpg" alt=""></div><small>4</small><b>The room</b><span>The ring, one light, your colour.</span></button>
+      <button class="tile" data-go="closing"><div class="pic"><img src="closing.jpg" alt=""></div><small>5</small><b>The closing</b><span>Your line as they leave.</span></button>
+    </div>
+    <form class="say" id="say">
+      <div class="field"><label for="change">Change anything, in your own words</label><input id="change" placeholder="Make the arrival darker, use the Moon card…" autocomplete="off"></div>
+      <button class="ghost" type="submit">Ask</button>
+    </form>
+    <p class="note" id="say-note"></p>
+    <button class="btn" data-go="list">Next</button>
+  </section>
+
+  <!-- 5. list it -->
+  <section class="view" id="v-list" aria-labelledby="h-list">
+    <p class="eyebrow">Last step</p>
+    <h2 id="h-list">Would you like to list your Circle on Circle?</h2>
+    <p class="lede">This is how it would look on our Circles page. Change the date and price and watch it update.</p>
+    <div class="row fields">
+      <div class="field"><label for="when">Date and time</label><input id="when" type="datetime-local" value="2027-02-11T19:00"></div>
+      <div class="field"><label for="price">Price</label><input id="price" value="$34" autocomplete="off"></div>
+    </div>
+    <article class="lu" aria-label="Preview of the listing">
+      <div class="lu-bar"><span class="mark sm"><svg width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="9" r="1.6"/><circle cx="30.46" cy="16.6" r="1.6"/><circle cx="30.46" cy="23.4" r="1.6"/><circle cx="20" cy="31" r="1.6"/><circle cx="9.54" cy="23.4" r="1.6"/><circle cx="9.54" cy="16.6" r="1.6"/></svg>CIRCLE</span><span>Circles · Host a Circle</span></div>
+      <div class="lu-grid">
+        <div class="lu-left">
+          <img class="lu-cover" src="cover.jpg" alt="Betina Bethlem with her deck laid in a ring">
+          <p class="lu-k">Hosted by</p>
+          <p class="lu-host"><img src="cover.jpg" alt="">Betina Bethlem</p>
+          <p class="lu-k">Born Witchy · bornwitchy.co</p>
+        </div>
+        <div class="lu-right">
+          <p class="lu-tags"><span class="pill">Ritual</span><span class="lu-tag">Tarot</span></p>
+          <h3>Cosmic Codes</h3>
+          <p class="lu-sub"><em>A Circle with Betina Bethlem</em></p>
+          <div class="lu-row"><span class="cal"><b id="cal-m">FEB</b><i id="cal-d">11</i></span><span><strong id="lu-day">Thursday 11 February</strong><br><span id="lu-time">7:00 pm UK · 45 minutes</span></span></div>
+          <div class="lu-row"><span class="cal ring"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><strong>Online, in a Circle room</strong><br>Small group. Invite only. Not recorded.</span></div>
+          <div class="lu-card"><p>Take a seat</p><p class="lu-price" id="lu-price">$34</p><button class="btn" type="button" tabindex="-1">Request a seat</button><p class="lu-few">Up to 25 seats</p></div>
+          <p class="lu-k">About</p>
+          <p class="lu-about">What do you already know, but have stopped listening to? Tarot began as a card game in 1430s Italy, playful and social, a way of reading the room. Betina Bethlem, creator of the Cosmic Codes deck, brings that spirit back with a live group reading. Open to the tarot-curious and to seasoned readers alike.</p>
+        </div>
+      </div>
+    </article>
+    <button class="btn" id="list-go" type="button">List my Circle</button>
+    <p class="done" id="real-done" hidden>Thank you, Betina. Christina will write to you within a day to set it up together.</p>
+    <button class="ghost" type="button" onclick="document.getElementById('restart').click()">Watch it again from the start</button>
+  </section>
+</main>
+
+<div class="tour" id="tour" aria-label="Your guests' evening, played for you">
+  <div class="tscreen" id="t-invite">
+    <div class="inv">
+      <div class="inv-photo"><img src="ring.jpg" alt="Betina Bethlem sitting in a ring of her tarot cards"><span class="inv-mark"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="9" r="1.25"/><circle cx="26.47" cy="11.1" r="1.25" opacity=".65"/><circle cx="30.46" cy="16.6" r="1.25" opacity=".65"/><circle cx="30.46" cy="23.4" r="1.25"/><circle cx="26.47" cy="28.9" r="1.25" opacity=".65"/><circle cx="20" cy="31" r="1.25" opacity=".65"/><circle cx="13.53" cy="28.9" r="1.25"/><circle cx="9.54" cy="23.4" r="1.25" opacity=".65"/><circle cx="9.54" cy="16.6" r="1.25" opacity=".65"/><circle cx="13.53" cy="11.1" r="1.25"/></svg></span></div>
+      <article class="inv-copy" id="inv-copy">
+        <h2 class="inv-h">Cosmic Codes</h2>
+        <p class="inv-sub">A Circle with Betina Bethlem</p>
+        <p class="inv-q">What do you already know, but have stopped listening to?</p>
+        <p>Tarot began as a card game. It was invented in 1430s Italy for wealthy nobles, who played it like a Renaissance version of bridge. Only 350 years later, in 18th-century France, did anyone think to use the cards for divination.</p>
+        <p>Tarot was never meant to be mysterious. It was playful and social, a way of reading the room.</p>
+        <p>Betina Bethlem brings that spirit back. She carries Brazilian, Scottish and Romanian heritage, and a lineage of mysticism that runs through her family. She is a modern mystic, yogi and artist, and the creator of Cosmic Codes, a tarot deck that blends traditional symbolism with art history, fashion and contemporary culture.</p>
+        <p>In this Circle she gives a live group reading: a lighthearted, communal way to get a reading and reconnect with your intuition. Open to the tarot-curious and to seasoned readers alike.</p>
+        <p class="inv-when">[Day, date] · [Time] UK</p>
+        <p class="inv-small">Betina reads for the room, then everyone joins in. You’re welcome to ask, or simply listen.<br>45 minutes. Small group. Invite only. Online. Not recorded.</p>
+        <span class="btn inv-btn" id="inv-btn">Accept invitation</span>
+      </article>
+    </div>
+  </div>
+  <div class="tscreen intro" id="t-intro"><p class="eyebrow">Your guests' evening</p><h2>Now see it <em>as one of your guests</em></h2><p class="lede">Sit back. Circle walks through it for you, step by step, the way a guest would. Each step has a short note at the bottom.</p></div>
+  <div class="tscreen shot" id="t-door"><img data-s="1door" alt="Check in: your name and a word for how you're arriving"></div>
+  <div class="tscreen" id="t-film"><video id="tbg" src="arrival.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video id="tvid" src="arrival.mp4" muted playsinline preload="auto"></video></div>
+  <div class="tscreen shot" id="t-camera"><img data-s="3camera" alt="Please keep your camera on, then Enter"></div>
+  <div class="tscreen shot" id="t-room"><img data-s="4room" alt="The room: everyone in a ring around one light"></div>
+  <div class="tscreen shot" id="t-take"><img data-s="5after" alt="What did you take away?"></div>
+  <div class="tscreen shot" id="t-close1"><img data-s="6closing" alt="Your line: We are all born witchy. Tarot helps us remember."></div>
+  <div class="tscreen shot" id="t-close2"><img data-s="7closing" alt="Notes left by the guests"></div>
+  <svg class="cursor" id="cursor" width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2l20 12.5-8.6 1.6 5 9.6-3.6 1.9-5-9.6L3.6 24z" fill="#fff" stroke="#0b1416" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <span class="glow" id="glow" aria-hidden="true"></span>
+  <div class="tcap" aria-live="polite"><span class="tn" id="tn"></span><span class="tl" id="tl"></span></div>
+  <div class="tctl"><button class="tbtn" id="tpause" type="button">Pause</button><button class="tbtn" id="tskip" type="button">Skip</button></div>
+</div>
+
+<div class="film" id="film" role="dialog" aria-label="Arrival film">
+  <video id="vid" src="arrival.mp4" playsinline preload="auto" poster="poster.jpg"></video>
+  <button class="skip" id="skip">Skip</button>
+</div>
+
+<script>
+document.body.classList.add('circle');
+const $=s=>document.querySelector(s);
+const views=['start','read','overview','list'];
+const trail=[];let cur='start';
+function show(v,back){if(!back&&v!==cur&&cur!=='read')trail.push(cur);cur=v;views.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));$('#back').hidden=!trail.length||v==='read';
+  if(v!=='read')document.body.classList.toggle('circle',v==='start'||v==='list');window.scrollTo(0,0)}
+$('#back').addEventListener('click',()=>{const p=trail.pop();if(p)show(p,true)});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let paused=false,stopTour=false,touring=false;
+const hold=async ms=>{const end=()=>ms<=0;while(ms>0){if(stopTour)throw 'stop';if(!paused)ms-=100;await wait(100)}if(stopTour)throw 'stop'};
+$('#restart').addEventListener('click',()=>{endTour();trail.length=0;$('#list-go').hidden=false;$('#real-done').hidden=true;$('#walk').hidden=true;$('#make').classList.remove('on');document.querySelectorAll('#sw i').forEach(i=>i.classList.remove('in'));$('#sw').classList.remove('chosen');$('#words').textContent='';$('#vid').pause();$('#film').classList.remove('on');show('start',true)});
+function film(){const f=$('#film'),v=$('#vid');f.classList.add('on');v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play()})}
+function endFilm(){$('#vid').pause();$('#film').classList.remove('on')}
+$('#vid').addEventListener('ended',endFilm);$('#skip').addEventListener('click',endFilm);
+
+/* the soundtrack */
+const song=$('#song');
+let actx=null,gain=null,unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const srcN=actx.createMediaElementSource(song);gain=actx.createGain();gain.gain.value=0;srcN.connect(gain).connect(actx.destination);actx.resume()}catch(e){actx=null}
+  // a phone only lets sound play later if it was started inside a tap
+  const p=song.play();if(p)p.then(()=>{song.pause();song.currentTime=0}).catch(()=>{})}
+function fade(to,ms){if(gain&&actx){const t=actx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(to,t+ms/1000);if(to===0)setTimeout(()=>{if(gain.gain.value<.01)song.pause()},ms+80)}else{song.volume=Math.max(0,Math.min(1,to));if(to===0)song.pause()}}
+function songIn(){try{if(actx)actx.resume();song.currentTime=0;if(gain)gain.gain.value=0;else song.volume=0;const p=song.play();if(p)p.then(()=>fade(.9,1500)).catch(()=>{});else fade(.9,1500)}catch(e){}}
+function songOut(){if(!song.paused)fade(0,1500)}
+
+/* the tour: Circle clicks through the evening for her */
+const META={"d": {"name": [0.3889, 0.62, 0.2222, 0.0389], "word": [0.3889, 0.6811, 0.2222, 0.0389], "cont": [0.4496, 0.7789, 0.1007, 0.0589], "enter": [0.4586, 0.7272, 0.0829, 0.0589], "leave": [0.8658, 0.0222, 0.119, 0.04], "take": [0.3966, 0.4194, 0.2067, 0.0556], "cont2": [0.4496, 0.6539, 0.1007, 0.0589], "cont3": [0.4539, 0.5622, 0.0922, 0.0411]}, "m": {"name": [0.12, 0.62, 0.76, 0.0415], "word": [0.12, 0.6851, 0.76, 0.0415], "cont": [0.314, 0.7894, 0.372, 0.0628], "enter": [0.347, 0.7253, 0.3059, 0.0628], "leave": [0.53, 0.0166, 0.4393, 0.0427], "take": [0.1661, 0.3948, 0.6678, 0.0545], "cont2": [0.314, 0.6674, 0.372, 0.0628], "cont3": [0.3298, 0.593, 0.3403, 0.0438]}};
+const SET=()=>innerWidth/innerHeight<1?'m':'d';
+const DIM={d:[1440,900],m:[390,844]};
+function loadShots(){const k=SET();const fv=$('#tvid'),want=k==='m'?'arrival-phone.mp4':'arrival.mp4';if(!fv.src.endsWith(want)){fv.src=want;fv.load()}document.querySelectorAll('#tour img[data-s]').forEach(i=>{const src='real/'+k+'-'+i.dataset.s+'.jpg';if(!i.src.endsWith(src))i.src=src})}
+function map(r,iw,ih,contain){const W=innerWidth,H=innerHeight,sc=contain?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih),ox=(W-iw*sc)/2,oy=(H-ih*sc)/2;
+  return{l:ox+r[0]*iw*sc,t:oy+r[1]*ih*sc,w:r[2]*iw*sc,h:r[3]*ih*sc}}
+const box=n=>{const k=SET();return map(META[k][n],...DIM[k])};
+let cx=innerWidth/2,cy=innerHeight*.55;
+async function moveTo(r){const g=$('#glow');g.className='glow';g.style.left=r.l+'px';g.style.top=r.t+'px';g.style.width=r.w+'px';g.style.height=r.h+'px';g.style.borderRadius=(r.h/2)+'px';void g.offsetWidth;g.classList.add('on');await hold(1250)}
+async function click(){const g=$('#glow');g.classList.add('press');await hold(380);g.classList.remove('on','press');await hold(400)}
+async function type(el,r,ms){const W=innerWidth,H=innerHeight,pad=r.h*.6,t=r.t-pad,bt=H-(r.t+r.h+pad);
+  el.style.transition='none';el.style.clipPath=`inset(${t}px ${W-r.l}px ${bt}px ${r.l}px)`;void el.offsetWidth;
+  el.style.transition=`clip-path ${ms}ms steps(${Math.max(6,Math.round(ms/90))})`;el.style.clipPath=`inset(${t}px ${W-(r.l+r.w)}px ${bt}px ${r.l}px)`;await hold(ms+200)}
+const src=n=>'real/'+SET()+'-'+n+'.jpg';
+const preload=[];function warm(){const k=SET();for(let i=0;i<=12;i++){const a=new Image();a.src='real/'+k+'-k'+i+'.jpg';preload.push(a)}for(let i=0;i<=11;i++){const a=new Image();a.src='real/'+k+'-j'+i+'.jpg';preload.push(a)}}
+async function frames(im,p,from,to,ms){for(let i=from;i<=to;i++){im.src=src(p+i);await hold(ms)}}
+function screen(id){document.querySelectorAll('.tscreen').forEach(n=>n.classList.toggle('on',n.id==='t-'+id))}
+function cap(n,line){const c=document.querySelector('.tcap');$('#tn').textContent=n;$('#tl').textContent=line;c.classList.remove('new');void c.offsetWidth;c.classList.add('new')}
+const STEPS=[
+ async()=>{cap('1 of 6 · Your invitation','This is what your guests receive: your story, beautifully written, with your photo and a seat to accept.');
+   screen('invite');const inv=document.querySelector('.inv');inv.scrollTop=0;await hold(6500);
+   const end=inv.scrollHeight-inv.clientHeight;const t0=performance.now();let y=0;
+   while(y<end){if(stopTour)throw 'stop';if(!paused){y=Math.min(end,y+Math.max(1.2,end/420));inv.scrollTop=y}await wait(16)}
+   await hold(600);const r=$('#inv-btn').getBoundingClientRect();await moveTo({l:r.left,t:r.top,w:r.width,h:r.height});await click()},
+ async()=>{cap('2 of 6 · Check in','On the night, they open your link and write their name and a word for how they are arriving.');
+   const im=$('#t-door img');im.src=src('1door');screen('door');await hold(5000);
+   await moveTo(box('name'));await click();await frames(im,'k',0,4,170);
+   await moveTo(box('word'));await click();await frames(im,'k',5,12,150);
+   await hold(500);await moveTo(box('cont'));await click()},
+ async()=>{cap('3 of 6 · The arrival','Your arrival film, made from your deck. Every guest arrives through it.');
+   screen('film');$('#cursor').classList.remove('on');songIn();const v=$('#tvid'),bg=$('#tbg');v.currentTime=0;bg.currentTime=0;v.playbackRate=.85;bg.playbackRate=.85;v.muted=true;v.play().catch(()=>{});bg.play().catch(()=>{});
+   await new Promise((res,rej)=>{const iv=setInterval(()=>{if(stopTour){clearInterval(iv);rej('stop')}if(paused&&!v.paused){v.pause();bg.pause();song.pause()}if(!paused&&v.paused&&!v.ended){v.play().catch(()=>{});bg.play().catch(()=>{});if(song.currentTime>0)song.play().catch(()=>{})}if(Math.abs(bg.currentTime-v.currentTime)>.4)bg.currentTime=v.currentTime;if(v.ended||v.currentTime>=v.duration-.05){clearInterval(iv);res()}},150)});
+   await moveTo(SET()==='m'?map([.382,.625,.236,.039],720,1280,false):map([.44,.722,.12,.055],1200,750,false));await click();fade(.35,2500)},
+ async()=>{cap('4 of 6 · Taking a seat','A gentle moment to turn on camera and mic.');
+   screen('camera');await hold(5000);await moveTo(box('enter'));await click()},
+ async()=>{cap('5 of 6 · Your room','Everyone sits in a ring around one light, in your turquoise. Everything works like every Circle room.');
+   screen('room');$('#cursor').classList.remove('on');await hold(8500);await moveTo(box('leave'));await click()},
+ async()=>{cap('6 of 6 · The closing','As they leave, each guest writes what they take away. It comes to you.');
+   const im=$('#t-take img');im.src=src('5after');screen('take');await hold(5000);
+   await moveTo(box('take'));await click();await frames(im,'j',0,11,140);await hold(500);await moveTo(box('cont2'));await click();
+   cap('6 of 6 · The closing','Your words are the last thing they read.');screen('close1');await hold(7000);
+   await moveTo(box('cont3'));await click();cap('6 of 6 · The closing','And the notes your guests leave for everyone.');screen('close2');await hold(7000)}
+];
+async function tour(from=0){if(touring)return;touring=true;stopTour=false;paused=false;$('#tpause').textContent='Pause';
+  loadShots();warm();$('#tour').classList.add('on');document.body.style.overflow='hidden';
+  try{if(from===0){$('.tcap').style.opacity=0;screen('intro');await hold(6500);$('.tcap').style.opacity=''}for(let i=from;i<STEPS.length;i++)await STEPS[i]()}catch(e){}
+  const was=stopTour;endTour();if(!was||skipTo){skipTo=false;show('overview')}}
+let skipTo=false;
+function endTour(){songOut();stopTour=true;touring=false;$('#tvid').pause();$('#tbg').pause();$('#tour').classList.remove('on');$('#cursor').classList.remove('on');document.body.style.overflow='';document.querySelectorAll('.tscreen').forEach(n=>n.classList.remove('on'))}
+$('#tpause').addEventListener('click',()=>{paused=!paused;$('#tpause').textContent=paused?'Play':'Pause'});
+$('#tskip').addEventListener('click',()=>{skipTo=true;stopTour=true});
+addEventListener('resize',()=>{if(touring)loadShots()});
+$('#walkgo').addEventListener('click',()=>{unlock();tour(0)});
+const TILE={invite:0,door:1,film:2,room:4,closing:5};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+  if(g in TILE){unlock();tour(TILE[g])}else show(g)});
+
+function listing(){const v=$('#when').value;const d=v?new Date(v):new Date('2027-02-11T19:00');
+  $('#cal-m').textContent=d.toLocaleDateString('en-GB',{month:'short'}).toUpperCase();$('#cal-d').textContent=d.getDate();
+  $('#lu-day').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('#lu-time').textContent=d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true}).replace(' ','\u00a0')+' UK · 45 minutes';
+  $('#lu-price').textContent=$('#price').value.trim()||'Free'}
+$('#when').addEventListener('input',listing);$('#price').addEventListener('input',listing);listing();
+$('#list-go').addEventListener('click',()=>{$('#list-go').hidden=true;$('#real-done').hidden=false});
+
+async function typeInto(el,text,ms){el.textContent='';for(const ch of text){el.textContent+=ch;await wait(ms)}}
+async function reading(){
+  const site=($('#site').value||'bornwitchy.co').replace(/^https?:\/\//,'').replace(/\/$/,'');
+  $('#read-title').textContent='Circle is reading '+site;show('read');
+  const st=$('#status'),on=el=>el.classList.add('in');
+  $('#make').classList.remove('on');$('#walk').hidden=true;document.querySelectorAll('#v-read .think').forEach(e=>e.style.display='');
+  document.querySelectorAll('#v-read .in').forEach(e=>e.classList.remove('in'));$('#sw').classList.remove('fade');$('#words').textContent='';
+  st.textContent='Looking at your site';
+  await wait(600);on($('#t1'));await wait(1600);on($('#t1 .thought'));
+  await wait(2200);st.textContent='Choosing your colour';on($('#t2'));
+  const sw=[...document.querySelectorAll('#sw i')];for(const i of sw){i.classList.add('in');await wait(200)}
+  await wait(900);on($('#col-thought'));await wait(2600);$('#sw').classList.add('fade');
+  document.body.classList.add('swap');await wait(700);document.body.classList.remove('circle');await wait(1500);document.body.classList.remove('swap');
+  for(const sp of document.querySelectorAll('#pal span')){on(sp);await wait(260)}
+  await wait(1600);st.textContent='Listening for your words';on($('#t3'));
+  await typeInto($('#words'),'“We are all born witchy. Tarot helps us remember.”',40);
+  await wait(400);on($('#t3 .thought'));
+  await wait(2200);
+  document.querySelectorAll('#v-read .think').forEach(e=>e.style.display='none');
+  $('#make').classList.add('on');st.textContent='';
+  for(const id of ['m1','m2','m3','m4']){await wait(1100);on($('#'+id))}
+  await wait(1200);st.textContent='Your Circle is ready';$('#walk').hidden=false;
+}
+$('#ask').addEventListener('submit',e=>{e.preventDefault();unlock();reading()});
+$('#say').addEventListener('submit',e=>{e.preventDefault();const v=$('#change').value.trim();
+  $('#say-note').textContent=v?`Noted: "${v}". In the real version your Circle changes in front of you.`:'Write what you would like changed.'});
+</script>
+
+</body>
+</html>
