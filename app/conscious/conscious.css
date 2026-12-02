@@ -11,9 +11,10 @@
 body:has(.event.conscious) { background: #0b0907; }
 .conscious .event-portrait img { object-position: 50% 30%; }
 .conscious .event-portrait::after { background: linear-gradient(180deg, rgba(22,18,14,.25) 0%, rgba(22,18,14,0) 28%, rgba(22,18,14,.7) 76%, #18140f 100%); }
-/* A steady, quiet button like Trust's: no pulse. */
-.conscious .event-go { animation: none; color: #fbf6ec; border-color: rgba(220,201,166,.4); background: rgba(220,201,166,.08); box-shadow: 0 0 14px rgba(220,201,166,.10); }
-.conscious .event-go:hover, .conscious .event-go:focus-visible { background: rgba(220,201,166,.16); }
+/* A steady button with a slight gold glow: no pulse. */
+.conscious .event-go { animation: none; color: #fbf6ec; border-color: rgba(232,200,140,.5); background: radial-gradient(closest-side, rgba(232,200,140,.18), rgba(232,200,140,.06));
+  box-shadow: 0 0 22px rgba(232,200,140,.28), 0 0 6px rgba(232,200,140,.18); }
+.conscious .event-go:hover, .conscious .event-go:focus-visible { background: radial-gradient(closest-side, rgba(232,200,140,.28), rgba(232,200,140,.1)); box-shadow: 0 0 30px rgba(232,200,140,.36), 0 0 8px rgba(232,200,140,.22); }
 .conscious .event-quiet { text-decoration-color: rgba(165,153,138,.45); }
 .conscious-apply.event-apply { background: radial-gradient(70% 50% at 50% 35%, #3d3228 0%, #16120e 55%, #0b0907 100%); }
 .conscious-apply .event-form input { box-shadow: 0 1px 0 rgba(220,201,166,.28); }
