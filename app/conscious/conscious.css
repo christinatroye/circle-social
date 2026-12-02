@@ -1,0 +1,25 @@
+/* Conscious: the light of Anil's photo. Dark umber coat, overcast sepia sky, pale cloud light. Builds on perfect.css; only colour and portrait change. */
+.event.conscious {
+  --ground: #16120e;
+  --deep: #0b0907;
+  --glow: #3a3027;
+  --cream: #f1e8d8;
+  --soft: #f0e9dd;
+  --dim: #a5998a;
+  --gold: #dcc9a6;
+}
+body:has(.event.conscious) { background: #0b0907; }
+.conscious .event-portrait img { object-position: 50% 30%; }
+.conscious .event-portrait::after { background: linear-gradient(180deg, rgba(22,18,14,.25) 0%, rgba(22,18,14,0) 28%, rgba(22,18,14,.7) 76%, #18140f 100%); }
+/* A steady, quiet button like Trust's: no pulse. */
+.conscious .event-go { animation: none; color: #fbf6ec; border-color: rgba(220,201,166,.4); background: rgba(220,201,166,.08); box-shadow: 0 0 14px rgba(220,201,166,.10); }
+.conscious .event-go:hover, .conscious .event-go:focus-visible { background: rgba(220,201,166,.16); }
+.conscious .event-quiet { text-decoration-color: rgba(165,153,138,.45); }
+.conscious-apply.event-apply { background: radial-gradient(70% 50% at 50% 35%, #3d3228 0%, #16120e 55%, #0b0907 100%); }
+.conscious-apply .event-form input { box-shadow: 0 1px 0 rgba(220,201,166,.28); }
+.conscious-apply .event-form input:focus { box-shadow: 0 1px 0 rgba(220,201,166,.8); }
+.conscious-apply .event-form input::placeholder { color: rgba(165,153,138,.9); }
+
+@media (min-width: 900px) {
+  .conscious .event-portrait::after { background: linear-gradient(90deg, rgba(22,18,14,0) 60%, #18140f 100%); }
+}
