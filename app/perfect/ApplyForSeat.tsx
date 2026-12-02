@@ -10,7 +10,7 @@ import { applyForSeat, type Application } from "./actions";
  * On a Circle's invite page (/trust/invite) the button says Accept invitation instead, and the request is tagged Invited on /host.
  * Either way it is only a request: nobody gets a seat until Christina approves them.
  */
-export function ApplyForSeat({ event = "perfect", className = "" }: { event?: "perfect" | "trust"; className?: string }) {
+export function ApplyForSeat({ event = "perfect", className = "" }: { event?: "perfect" | "trust" | "conscious"; className?: string }) {
   const invite = usePathname().endsWith("/invite");
   const ask = invite ? "Accept invitation" : "Request a seat";
   const [open, setOpen] = useState(false);
