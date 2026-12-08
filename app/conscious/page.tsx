@@ -8,7 +8,7 @@ import "../perfect/perfect.css";
 import "./conscious.css";
 
 const title = "Conscious, a Circle with Anil Seth";
-const description = "Could a machine ever be conscious? Wednesday 20 January, online.";
+const description = "Could a machine ever be conscious? Wednesday 20 January, 6pm UK, online.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
