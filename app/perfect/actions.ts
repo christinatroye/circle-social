@@ -8,12 +8,13 @@ export type Application = { status: "idle" } | { status: "sent"; first: string }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (value: FormDataEntryValue | null, max: number) => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 
-/** Saves an application for a seat at a public Circle (Perfect, Trust or Conscious). Christina sees it on /host; nothing is sent to the applicant. */
+/** Saves an application for a seat at a public Circle (Perfect, Trust, Conscious or First Moon). Christina sees it on /host; nothing is sent to the applicant. */
 export async function applyForSeat(_previous: Application, form: FormData): Promise<Application> {
   const name = clean(form.get("name"), 120);
   const email = clean(form.get("email"), 254).toLowerCase();
   const line = clean(form.get("line"), 300);
-  const event = form.get("event") === "trust" ? "trust" : form.get("event") === "conscious" ? "conscious" : "perfect";
+  const asked = form.get("event");
+  const event = asked === "trust" || asked === "conscious" || asked === "first-moon" ? asked : "perfect";
   // Which version of the page they came from: the public page, or the invite page Christina sends personally.
   const source = form.get("source") === "invite" ? "invite" : "public";
   if (!name) return { status: "invalid", message: "Please add your name." };
