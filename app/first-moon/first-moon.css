@@ -8,11 +8,12 @@
   --dim: #b39b80;
   --gold: #e9cfa6;
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: hidden would stop the portrait from staying put while you scroll */
+  overflow: clip;
   background: linear-gradient(180deg, #0c0603 0%, #140a05 35%, #1d0f08 70%, #2a1409 100%);
 }
 body:has(.event.first-moon) { background: #0c0603; }
-.first-moon .event-portrait img { object-position: 50% 0%; }
+.first-moon .event-portrait img { object-position: 50% 20%; }
 .first-moon .event-portrait::after { background: linear-gradient(180deg, rgba(12,6,3,.2) 0%, rgba(12,6,3,0) 28%, rgba(20,10,5,.72) 76%, #1d0f08 100%); }
 /* The new moon: a faint warm crescent, half off the right edge, rising very slowly. Decorative only. */
 .first-moon-moon { position: absolute; z-index: 0; pointer-events: none; width: min(70vw, 520px); aspect-ratio: 1; right: -22%; top: 46vh;
