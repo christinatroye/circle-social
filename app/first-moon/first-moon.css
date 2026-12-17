@@ -1,0 +1,34 @@
+/* First Moon: the colours of Betina's portrait. Near-black at the top warming to umber, a faint new moon behind the text. Builds on perfect.css; only colour, portrait and the moon change. */
+.event.first-moon {
+  --ground: #1d0f08;
+  --deep: #0c0603;
+  --glow: #2a1409;
+  --cream: #f3e8d6;
+  --soft: #eee3d2;
+  --dim: #b39b80;
+  --gold: #e9cfa6;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0c0603 0%, #140a05 35%, #1d0f08 70%, #2a1409 100%);
+}
+body:has(.event.first-moon) { background: #0c0603; }
+.first-moon .event-portrait img { object-position: 50% 0%; }
+.first-moon .event-portrait::after { background: linear-gradient(180deg, rgba(12,6,3,.2) 0%, rgba(12,6,3,0) 28%, rgba(20,10,5,.72) 76%, #1d0f08 100%); }
+/* The new moon: a faint warm crescent, half off the right edge, rising very slowly. Decorative only. */
+.first-moon-moon { position: absolute; z-index: 0; pointer-events: none; width: min(70vw, 520px); aspect-ratio: 1; right: -22%; top: 46vh;
+  background: url("/events/new-moon.webp") center / contain no-repeat; opacity: .55; animation: first-moon-rise 60s ease-out both; }
+@keyframes first-moon-rise { from { transform: translateY(40px); } to { transform: translateY(0); } }
+/* A steady button with a faint warm edge: no glow, no pulse. */
+.first-moon .event-go { animation: none; color: #fbf3e6; border-color: rgba(233,207,166,.5); background: transparent; box-shadow: none; }
+.first-moon .event-go:hover, .first-moon .event-go:focus-visible { background: rgba(233,207,166,.08); }
+.first-moon .event-quiet { text-decoration-color: rgba(179,155,128,.45); }
+.first-moon-apply.event-apply { background: linear-gradient(180deg, #0c0603 0%, #1d0f08 60%, #2a1409 100%); }
+.first-moon-apply .event-form input { box-shadow: 0 1px 0 rgba(233,207,166,.28); }
+.first-moon-apply .event-form input:focus { box-shadow: 0 1px 0 rgba(233,207,166,.8); }
+.first-moon-apply .event-form input::placeholder { color: rgba(179,155,128,.9); }
+
+@media (min-width: 900px) {
+  .first-moon .event-portrait::after { background: linear-gradient(90deg, rgba(20,10,5,0) 60%, #140a05 100%); }
+  .first-moon-moon { width: 520px; right: -150px; top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .first-moon-moon { animation: none; } }
