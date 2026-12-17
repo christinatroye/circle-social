@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CircleMark } from "@/components/CircleMark";
 import { SITE_URL } from "@/lib/email.server";
-import portrait from "@/public/events/betina-bethlem.webp";
+import portrait from "@/public/events/betina-bethlem-wide.webp";
 import { ApplyForSeat } from "../perfect/ApplyForSeat";
 import "../perfect/perfect.css";
 import "../first-moon/first-moon.css";
