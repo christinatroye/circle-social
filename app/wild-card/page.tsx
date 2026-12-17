@@ -32,7 +32,7 @@ export default function WildCardPage() {
         <p className="event-with">A Circle with Betina Bethlem</p>
 
         <div className="event-copy">
-          <p>Shuffle, cut, draw. Come and play.</p>
+          <p>2027 is dealing you in. Come and play.</p>
           <p>Tarot began as a card game. It was invented in 1430s Italy for wealthy nobles, who played it like a Renaissance version of bridge. Only 350 years later, in 18th-century France, did anyone think to use the cards for divination.</p>
           <p>Tarot was never meant to be mysterious. It was playful and social, a way of reading the room.</p>
           <p>Betina Bethlem brings that spirit back. She carries Brazilian, Scottish and Romanian heritage, and a lineage of mysticism that runs through her family. She is a modern mystic, yogi and artist, and the creator of Cosmic Codes, a tarot deck that blends traditional symbolism with art history, fashion and contemporary culture.</p>
