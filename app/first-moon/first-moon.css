@@ -19,9 +19,14 @@ body:has(.event.first-moon) { background: #0c0603; }
 .first-moon-moon { position: absolute; z-index: 0; pointer-events: none; width: min(70vw, 520px); aspect-ratio: 1; right: -22%; top: 46vh;
   background: url("/events/new-moon.webp") center / contain no-repeat; opacity: .55; animation: first-moon-rise 60s ease-out both; }
 @keyframes first-moon-rise { from { transform: translateY(40px); } to { transform: translateY(0); } }
-/* A steady button with a faint warm edge: no glow, no pulse. */
-.first-moon .event-go { animation: none; color: #fbf3e6; border-color: rgba(233,207,166,.5); background: transparent; box-shadow: none; }
-.first-moon .event-go:hover, .first-moon .event-go:focus-visible { background: rgba(233,207,166,.08); }
+/* A warm candle glow like Conscious, with a slow sheen of light passing across it. */
+.first-moon .event-go { animation: none; color: #fbf3e6; border-color: rgba(233,207,166,.55); background: radial-gradient(closest-side, rgba(233,190,140,.2), rgba(233,190,140,.06));
+  box-shadow: 0 0 24px rgba(233,180,120,.3), 0 0 6px rgba(233,190,140,.2); position: relative; overflow: hidden; isolation: isolate; }
+.first-moon .event-go::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,236,205,.28) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; animation: first-moon-sheen 6s ease-in-out infinite; }
+@keyframes first-moon-sheen { 0%, 55% { background-position: -150% 0; } 100% { background-position: 250% 0; } }
+.first-moon .event-go:hover, .first-moon .event-go:focus-visible { background: radial-gradient(closest-side, rgba(233,190,140,.3), rgba(233,190,140,.1)); box-shadow: 0 0 32px rgba(233,180,120,.4), 0 0 8px rgba(233,190,140,.26); }
+@media (prefers-reduced-motion: reduce) { .first-moon .event-go::after { animation: none; opacity: 0; } }
 .first-moon .event-quiet { text-decoration-color: rgba(179,155,128,.45); }
 .first-moon-apply.event-apply { background: linear-gradient(180deg, #0c0603 0%, #1d0f08 60%, #2a1409 100%); }
 .first-moon-apply .event-form input { box-shadow: 0 1px 0 rgba(233,207,166,.28); }
