@@ -40,7 +40,6 @@ export default function WildCardPage() {
         </div>
 
         <p className="event-when event-when-end">Thursday 7 January · 6pm UK</p>
-        <p className="event-opens">Betina reads for the room, then everyone joins in. You’re welcome to ask, or simply listen.</p>
         <p className="event-facts">45 minutes. Small group. Invite only. Online. Not recorded.</p>
         <ApplyForSeat event="first-moon" className="first-moon-apply" />
       </article>
